@@ -1,6 +1,6 @@
 """
-Used by the launcher script as a bootstrap module for the Celery app.
-When this module is imported, the Celery app is created and started.
+Celery worker bootstrap. Importing this module sets up this process's ClauqBTM
+and exports `celery_app` for `celery -A`.
 """
 
 from __future__ import annotations
@@ -40,15 +40,17 @@ if gateway_config.clauq_btm is None:
         "GatewayConfig.clauq_btm is not configured. Background task processing requires a ClauqBTM instance."
     )
 
-# create and start the orchestrator to register executors
-# without this, the Celery task won't have registered executors
+# registers "orchestrator.run_agent" and Celery task "clauq.execute_task".
 orchestrator = ConversationOrchestrator(config=gateway_config)
 
-asyncio.run(orchestrator.start())
+"""
+- setup() gets run on the  gateway_config.clauq_btm instance innside ConversationOrchestrator
+- since gateway_config is passed by reference, the celery_app variable below uses the same instance as the one in ConversationOrchestrator
+"""
 
 """
 - the celery app variable here is used to start the celery workers
-- but the webservices use a different celery app created inside a different clauq_btm instance
+- but the webservices (eg:- fastapi app) use a different celery app created inside a different clauq_btm instance
 - the webservice clauq_btm -> celery communicates with the celery workers via the redis broker, and the workers execute the registered executor function
 """
 celery_app = gateway_config.clauq_btm.celery_app

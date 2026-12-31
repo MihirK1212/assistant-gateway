@@ -1,11 +1,12 @@
 from typing import Any, Dict, List, Optional
 
 import dotenv
+from claude_agent_sdk import ClaudeAgentOptions
+from pydantic import BaseModel, Field
+
 from assistant_gateway.agents import claude_utils
 from assistant_gateway.agents.claude import ClaudeBaseAgent
 from assistant_gateway.tools.rest_tool import RESTTool
-from claude_agent_sdk import ClaudeAgentOptions
-from pydantic import BaseModel, Field
 
 dotenv.load_dotenv()
 
