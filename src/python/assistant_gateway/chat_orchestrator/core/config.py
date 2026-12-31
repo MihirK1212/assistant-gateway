@@ -7,7 +7,7 @@ from assistant_gateway.agents.base import Agent
 from assistant_gateway.chat_orchestrator.chat.store import ChatStore, InMemoryChatStore
 
 if TYPE_CHECKING:
-    from assistant_gateway.clauq_btm import ClauqBTM
+    from clauq_btm import ClauqBTM
 
 
 @dataclass

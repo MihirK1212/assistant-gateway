@@ -5,8 +5,10 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Any, Awaitable, Callable, Dict, List, Literal, Optional
 
-from assistant_gateway.schemas import AgentInteraction, AgentOutput, TaskStatus
+from clauq_btm import TaskStatus
 from pydantic import BaseModel, Field
+
+from assistant_gateway.schemas import AgentInteraction, AgentOutput
 
 
 class ChatStatus(str, Enum):

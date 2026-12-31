@@ -3,13 +3,14 @@ import json
 from dataclasses import dataclass
 from typing import Optional
 
+from clauq_btm.instance import ClauqBTM
+from fastapi import FastAPI
+
 from assistant_gateway.chat_orchestrator.chat.store.base import ChatStore
 from assistant_gateway.chat_orchestrator.chat.store.file_system.store import FileSystemChatStore
 from assistant_gateway.chat_orchestrator.core.config import GatewayConfig
-from assistant_gateway.clauq_btm.instance import ClauqBTM
 from assistant_gateway.rest_api.fast_api_rest_assistant.enrich import enrich_app_with_assistant_router
 from assistant_gateway.runner.loader import load_attribute
-from fastapi import FastAPI
 
 
 @dataclass

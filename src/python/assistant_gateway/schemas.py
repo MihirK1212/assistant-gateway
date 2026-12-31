@@ -76,11 +76,3 @@ class AgentOutput(AgentInteraction):
         super().__init__(**data)
         if self.role != Role.assistant:
             raise ValueError("AgentOutput.role must be 'assistant'")
-
-
-class TaskStatus(str, Enum):
-    pending = "pending"
-    in_progress = "in_progress"
-    completed = "completed"
-    failed = "failed"
-    interrupted = "interrupted"

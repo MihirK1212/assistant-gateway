@@ -3,6 +3,8 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import Any, Dict, List, Optional
 
+from claude_agent_sdk import ClaudeAgentOptions
+
 from assistant_gateway.schemas import (
     AgentInteraction,
     AgentOutput,
@@ -12,7 +14,6 @@ from assistant_gateway.schemas import (
     ToolResult,
     UserInput,
 )
-from claude_agent_sdk import ClaudeAgentOptions
 
 
 async def run_claude_agent_for_interactions(

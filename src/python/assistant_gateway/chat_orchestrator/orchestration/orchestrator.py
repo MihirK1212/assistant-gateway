@@ -17,6 +17,14 @@ from typing import (
 )
 from uuid import uuid4
 
+from clauq_btm.locking import (
+    InMemoryLockManager,
+    LockAcquisitionTimeout,
+    LockManager,
+    RedisLockManager,
+)
+from fastapi import HTTPException, status
+
 from assistant_gateway.chat_orchestrator.core.config import GatewayConfig
 from assistant_gateway.chat_orchestrator.core.schemas import (
     AgentInteraction,
@@ -35,17 +43,10 @@ from assistant_gateway.chat_orchestrator.orchestration.serialization import (
 from assistant_gateway.chat_orchestrator.orchestration.task_manager import (
     AgentTaskManager,
 )
-from assistant_gateway.clauq_btm.locking import (
-    InMemoryLockManager,
-    LockAcquisitionTimeout,
-    LockManager,
-    RedisLockManager,
-)
 from assistant_gateway.schemas import AgentOutput, Role, UserInput
-from fastapi import HTTPException, status
 
 if TYPE_CHECKING:
-    from assistant_gateway.clauq_btm.events.sub import EventSubscription
+    from clauq_btm.events.sub import EventSubscription
 
 logger = logging.getLogger(__name__)
 

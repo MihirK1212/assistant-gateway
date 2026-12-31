@@ -4,10 +4,11 @@ from typing import Any, Dict, Optional, Type
 from urllib.parse import urljoin
 
 import httpx
+from pydantic import BaseModel, Field, ValidationError, create_model
+
 from assistant_gateway.errors import ToolExecutionError
 from assistant_gateway.schemas import ToolResult
 from assistant_gateway.tools.base import Tool, ToolContext
-from pydantic import BaseModel, Field, ValidationError, create_model
 
 
 class DefaultRESTQueryAndPayloadModel(BaseModel):

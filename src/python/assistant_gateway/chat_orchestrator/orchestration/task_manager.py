@@ -13,21 +13,22 @@ from typing import (
     Union,
 )
 
+from clauq_btm import (
+    BTMTaskManager,
+    ClauqBTMTask,
+)
+
 from assistant_gateway.chat_orchestrator.core.schemas import (
     AgentTask,
     BackgroundAgentTask,
     ChatMetadata,
     SynchronousAgentTask,
 )
-from assistant_gateway.clauq_btm import (
-    BTMTaskManager,
-    ClauqBTMTask,
-)
 from assistant_gateway.schemas import AgentOutput
 
 if TYPE_CHECKING:
-    from assistant_gateway.clauq_btm import ClauqBTM
-    from assistant_gateway.clauq_btm.events.sub import EventSubscription
+    from clauq_btm import ClauqBTM
+    from clauq_btm.events.sub import EventSubscription
 
 
 AgentTaskExecutor = Callable[[AgentTask, Dict[str, Any]], Awaitable[AgentOutput]]

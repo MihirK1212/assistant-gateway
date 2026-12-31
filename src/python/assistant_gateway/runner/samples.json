@@ -34,7 +34,7 @@
             "calculator": "assistant_gateway.examples.calculator_web_app.calculator_chat_gateway.config.agent:build_calculator_agent"
         },
         "chat_store": "myapp.stores:build_chat_store",
-        "clauq_btm": "assistant_gateway.clauq_btm.instance:get_clauq_btm",
+        "clauq_btm": "clauq_btm.instance:get_clauq_btm",
         "lock_manager_redis_url": "redis://localhost:6379",
         "rest_api": {
             "type": "fast_api",
