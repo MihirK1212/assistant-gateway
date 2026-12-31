@@ -1,5 +1,6 @@
 promtps/
 venv/
+.venv/
 src/python/venv/
 .env
 __pycache__/
@@ -11,3 +12,4 @@ prompts/
 node_modules/
 .vscode/
 .ruff_cache/
+.pypirc
