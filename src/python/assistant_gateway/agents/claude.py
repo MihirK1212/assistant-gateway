@@ -2,10 +2,11 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
 
+from claude_agent_sdk import ClaudeAgentOptions
+
 from assistant_gateway.agents.base import Agent
 from assistant_gateway.agents.claude_utils.agent_interaction import run_claude_agent_for_interactions
 from assistant_gateway.schemas import AgentInteraction, AgentOutput
-from claude_agent_sdk import ClaudeAgentOptions
 
 
 class ClaudeBaseAgent(Agent):

@@ -3,8 +3,9 @@ from __future__ import annotations
 from copy import deepcopy
 from typing import Any, Awaitable, Callable, Dict, Optional, Type
 
-from assistant_gateway.schemas import ToolResult
 from pydantic import BaseModel, Field
+
+from assistant_gateway.schemas import ToolResult
 
 
 def _deep_merge(base: Dict[str, Any], override: Dict[str, Any]) -> Dict[str, Any]:
@@ -53,16 +54,15 @@ class ToolContext(BaseModel):
     """
     Runtime context passed to tools.
 
+    The "args" determined by the LLM for tool invocation are
+    passed as the "input" of the context, and then the "run" method
+    is called by passing the context to it.
+
     The context carries per request metadata such as input payload
     Context is dynamic and is set when the tool is called.
     """
 
     input: Dict[str, Any] = Field(default_factory=dict)
-
-    def with_input(self, payload: Dict[str, Any]) -> "ToolContext":
-        data = deepcopy(self.model_dump())
-        data["input"] = payload
-        return ToolContext(**data)
 
     def apply_input_overrides(self, input_overrides: Optional[Dict[str, Any]]) -> "ToolContext":
         if not isinstance(input_overrides, dict) or not input_overrides:

@@ -4,10 +4,12 @@ import logging
 from functools import lru_cache
 from typing import Optional
 
+from clauq_btm.events.serialization import serialize_event
+from fastapi import APIRouter, Depends, Response, WebSocket, WebSocketDisconnect, status
+
 from assistant_gateway.chat_orchestrator.orchestration.orchestrator import (
     ConversationOrchestrator,
 )
-from assistant_gateway.clauq_btm.events.serialization import serialize_event
 from assistant_gateway.rest_api.schemas import (
     ChatInteractionsResponse,
     ChatResponse,
@@ -18,7 +20,6 @@ from assistant_gateway.rest_api.schemas import (
     SendMessageResponse,
     TaskResponse,
 )
-from fastapi import APIRouter, Depends, Response, WebSocket, WebSocketDisconnect, status
 
 logger = logging.getLogger(__name__)
 

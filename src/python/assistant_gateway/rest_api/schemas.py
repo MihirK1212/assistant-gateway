@@ -3,13 +3,14 @@ from __future__ import annotations
 from enum import Enum
 from typing import Any, Dict, List, Optional, Union
 
+from pydantic import BaseModel, Field
+
 from assistant_gateway.chat_orchestrator.core.schemas import (
     BackgroundAgentTask,
     ChatMetadata,
     SynchronousAgentTask,
 )
 from assistant_gateway.schemas import AgentOutput, UserInput
-from pydantic import BaseModel, Field
 
 
 class RunMode(str, Enum):
