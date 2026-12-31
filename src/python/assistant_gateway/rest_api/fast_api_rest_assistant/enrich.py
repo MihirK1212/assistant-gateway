@@ -4,13 +4,14 @@ from contextlib import asynccontextmanager
 from functools import lru_cache
 from typing import AsyncIterator, List, Optional
 
+from fastapi import FastAPI
+
 from assistant_gateway.chat_orchestrator.core.config import GatewayConfig
 from assistant_gateway.chat_orchestrator.orchestration import ConversationOrchestrator
 from assistant_gateway.rest_api.fast_api_rest_assistant.router import (
     get_orchestrator,
     router as assistant_router,
 )
-from fastapi import FastAPI
 
 _orchestrator: Optional[ConversationOrchestrator] = None
 
